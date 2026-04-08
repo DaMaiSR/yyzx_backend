@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cqupt.mapper.NurseRecordMapper">
+
+    <!-- 定义结果集映射 -->
+    <resultMap id="BaseResultMap" type="com.cqupt.pojo.NurseRecord">
+        <id column="id" property="id" />
+        <result column="customer_id" property="customerId" />
+        <result column="item_id" property="itemId" />
+        <result column="nursing_time" property="nursingTime" />
+        <result column="nursing_content" property="nursingContent" />
+        <result column="nursing_count" property="nursingCount" />
+        <result column="user_id" property="userId" />
+        <result column="is_deleted" property="isDeleted" />
+    </resultMap>
+
+    <!-- 定义基础查询字段 -->
+    <sql id="Base_Column_List">
+        id, customer_id, item_id, nursing_time, nursing_content, nursing_count, user_id, is_deleted
+    </sql>
+
+    <!-- 插入护理记录 -->
+    <insert id="insertNurseRecord" parameterType="com.cqupt.pojo.NurseRecord">
+        INSERT INTO nurserecord(
+            customer_id, item_id, nursing_time, nursing_content, nursing_count, user_id, is_deleted
+        ) VALUES (
+                     #{customerId}, #{itemId}, #{nursingTime}, #{nursingContent}, #{nursingCount}, #{userId}, 0
+                 )
+    </insert>
+
+    <!-- 分页查询护理记录 -->
+    <select id="selectNurseRecordsVo" resultType="NurseRecordsVo">
+    SELECT
+        nr.id,
+        nr.is_deleted,
+        nr.customer_id,
+        nr.item_id,
+        nr.nursing_time,
+        nr.nursing_content,
+        nr.nursing_count,
+        nr.user_id,
+        u.nickname,
+        u.phone_number,
+        nc.serial_number,
+        nc.nursing_name
+    FROM
+        nurserecord nr,
+        user u,
+        nursecontent nc
+    WHERE
+        nr.user_id = u.id AND
+        nr.item_id = nc.id
+        <if test="customerId != null">
+            AND nr.customer_id = #{customerId}
+        </if>
+    </select>
+
+</mapper>

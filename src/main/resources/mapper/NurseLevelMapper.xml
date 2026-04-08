@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.cqupt.mapper.NurseLevelMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="NurseLevel">
+        <id column="id" property="id"/>
+        <result column="level_name" property="levelName"/>
+        <result column="level_status" property="levelStatus"/>
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, level_name, level_status, is_deleted
+    </sql>
+
+    <!-- 查询所有护理级别 -->
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM nurselevel
+        WHERE is_deleted = 0
+        ORDER BY id DESC
+    </select>
+
+    <!-- 根据ID查询护理级别 -->
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM nurselevel
+        WHERE id = #{id}
+        AND is_deleted = 0
+    </select>
+
+
+</mapper>
